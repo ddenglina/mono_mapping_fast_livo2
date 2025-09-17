@@ -1,0 +1,18 @@
+/**:
+  ros__parameters:
+    # D435i
+    cam_model: Pinhole
+    cam_width: 1280
+    cam_height: 720
+    scale: 1.0
+    cam_fx: 644.8888
+    cam_fy: 645.0556
+    cam_cx: 641.2799
+    cam_cy: 361.7700
+    cam_d0: -0.0002
+    cam_d1: 0.0005
+    cam_d2: 0.0001
+    cam_d3: 0.0001
+
+
+

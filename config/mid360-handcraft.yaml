@@ -1,0 +1,104 @@
+/**:
+  ros__parameters:
+    common:
+
+      # img_topic: "/undistort_image"
+      # seg_topic: "/undistort_image"
+      img_topic: "/synced/camera/image_raw"
+      # seg_topic: "/left_camera/image"
+
+      lid_topic: "/synced/mid360/points"
+      imu_topic: "/livox/imu"
+
+      img_en: 1    
+      lidar_en: 1  
+      # seg_en: 0    
+
+      ros_driver_bug_fix: false
+      mode_flag: 0 # 0: 建图 1: lio定位
+
+    extrin_calib:       # GeoScan参数
+      extrinsic_T: [-0.011, -0.02329, 0.04412]   #[0.011, 0.02329, -0.04412]
+      extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+
+      # D435i
+      Rcl: [-0.00641,-0.999974,-0.003452,
+            0.4365,0.000307,-0.89969,
+            0.89967,-0.007275,0.4365]
+      Pcl: [-0.021025,-0.0738,0.020712]
+     
+
+    time_offset: 
+      imu_time_offset: 0.0 # IMU数据时间偏移量，单位：秒
+      img_time_offset: 0.0 # 图像数据时间偏移量，单位：秒
+      exposure_time_init: 0.0 # 曝光时间初始值，单位：秒
+
+    preprocess:
+      point_filter_num: 1   # 默认1。点云滤波次数，控制点云下采样的次数，数值越大，下采样的次数越多，点云越稀疏，计算量越小
+      filter_size_surf: 0.1  # 0.1, 默认0.15。表面滤波尺寸，单位：米，值越大：点云越稀疏，建图效率越高但细节丢失
+      lidar_type: 1 # 1：Livox Avia/mid360 LiDAR 2：其他雷达
+      
+      # 必须与订阅话题同步修改lidar_format
+      lidar_format: 1  # 0: CustomMsg 1: PointCloud2
+
+      scan_line: 4 # AVIA:6 MID360:4
+      blind: 1.5  # 0.3, 默认 1.5 激光雷达盲区范围，单位：米
+
+    vio:
+      max_iterations: 7  # 默认7，VIO最大迭代次数
+      outlier_threshold: 500 # 78 100 156 #100 200 500 700 infinite
+      img_point_cov: 80 # 100 1000 
+      patch_size: 8
+      patch_pyrimid_level: 3  # 默认3，图像金字塔层数
+      normal_en: true
+      raycast_en: true
+      inverse_composition_en: true
+      exposure_estimate_en: true
+      inv_expo_cov: 0.1
+
+    imu:
+      imu_en: true
+      imu_int_frame: 30
+      acc_cov: 0.5 # 0.2,0.8   
+      gyr_cov: 0.3 # 0.5,0.5
+      b_acc_cov: 0.0001 # 0.1,0.001
+      b_gyr_cov: 0.0001 # 0.1
+
+    lio:
+      max_iterations: 5  # LIO最大迭代次数,5
+      dept_err: 0.02
+      beam_err: 0.05
+      min_eigen_value: 0.0025  # 0.0025 # 默认0.005 平面检测阈值，数字越小，平面检测越严格
+      voxel_size: 0.5 #0.3， 默认值0.5，增大此值可降低分辨率，即降低点云数量和内存占用
+      max_layer: 2    # 默认值2，
+      max_points_num: 50 # 30,默认50。单个体素最大点数限制
+      layer_init_num: [5, 5, 5, 5, 5]
+
+    local_map:  
+      map_sliding_en: false
+      half_map_size: 60 # 默认60
+      sliding_thresh: 4.0 #默认4.0
+
+    uav:
+      imu_rate_odom: false
+      gravity_align_en: true
+
+
+    publish:
+      dense_map_en: false   # feats_undistort : feats_down_body
+      pub_effect_point_en: false 
+      pub_plane_en: true
+      pub_scan_num: 1  # 默认1
+      blind_rgb_points: 0.0  # 默认0.0，0.01
+
+    evo:
+      seq_name: "fast-livo2-handcraft-lidar-imu"
+      pose_output_en: true # 是否保存位姿
+
+    pcd_save:
+      pcd_save_en: true
+      colmap_output_en: true # need to set interval = -1
+      filter_size_pcd: 0.15 # 存图的时候点云滤波尺寸，单位：米，值越大：点云越稀疏
+      interval: -1
+      # how many LiDAR frames saved in each pcd file;
+      # -1 : all frames will be saved in ONE pcd file, may lead to memory crash when having too much frames.
